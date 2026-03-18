@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FitBuddy AI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+background:linear-gradient(-45deg,#020617,#0f172a,#1e293b,#1e40af);
+background-size:400% 400%;
+animation:bgMove 14s ease infinite;
+color:white;
+font-family:sans-serif;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.glass{
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(12px);
+border-radius:18px;
+border:1px solid rgba(255,255,255,.12);
+}
+
+.fun-btn{
+background:linear-gradient(135deg,#22c55e,#4f46e5);
+padding:12px 24px;
+border-radius:12px;
+font-weight:600;
+transition:.3s;
+}
+
+.fun-btn:hover{
+transform:scale(1.06);
+}
+
+.workout-card{
+background:rgba(255,255,255,.08);
+padding:18px;
+border-radius:14px;
+text-align:center;
+transition:.3s;
+}
+
+.workout-card:hover{
+transform:translateY(-6px);
+background:rgba(255,255,255,.15);
+}
+
+.progress-day{
+background:rgba(255,255,255,.1);
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.progress-day.completed{
+background:#22c55e;
+}
+
+
+.emoji{
+position:fixed;
+top:-50px;
+font-size:22px;
+opacity:.5;
+animation:fall linear infinite;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px)}
+100%{transform:translateY(110vh)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="p-6 flex justify-between">
+<h1 class="text-2xl font-bold">💪 FitBuddy AI</h1>
+<span class="text-white/70">AI Fitness Coach</span>
+
+</header>
+
+
+<section class="text-center py-16">
+
+<h2 class="text-5xl font-extrabold mb-6">
+Train Smarter With AI
+</h2>
+
+<h3 class="text-3xl font-extrabold mb-6">
+Exercising is your job so let AI do the planning 💪🏻
+</h3>
+<break></break>
+<button onclick="scrollToForm()" class="fun-btn">
+🚀 Create My Workout Plan
+</button>
+
+</section>
+
+<section class="glass max-w-3xl mx-auto p-6 grid grid-cols-2 text-center gap-6">
+
+<div>
+<h3 class="font-semibold">🔥 Workout Streak</h3>
+<p id="streak">0 days</p>
+</div>
+
+<div>
+<h3 class="font-semibold">🔥 Calories Burned</h3>
+<p id="calories">0 kcal</p>
+</div>
+
+</section>
+
+
+<section class="glass max-w-3xl mx-auto p-6 mt-6 text-center">
+
+<h3 class="font-semibold mb-2">💡 Fitness Tip</h3>
+<p id="tipText">Stay hydrated and stretch before workouts.</p>
+
+<button onclick="newTip()" class="fun-btn mt-4">
+✨ New Tip
+</button>
+
+</section>
+
+
+<section id="formSection" class="glass max-w-3xl mx-auto mt-10 p-8">
+
+<h3 class="text-xl font-semibold mb-6">Create Your Plan</h3>
+
+<form class="grid md:grid-cols-2 gap-6">
+
+<input id="name" placeholder="Name" class="p-3 rounded-lg bg-black/30">
+
+<input id="age" type="number" placeholder="Age" class="p-3 rounded-lg bg-black/30">
+
+<select id="gender" class="p-3 rounded-lg bg-black/30">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input id="weight" type="number" placeholder="Weight (kg)" class="p-3 rounded-lg bg-black/30">
+
+<input id="height" type="number" placeholder="Height (cm)" class="p-3 rounded-lg bg-black/30">
+
+<select id="goal" class="p-3 rounded-lg bg-black/30">
+<option>Weight Loss</option>
+<option>Muscle Gain</option>
+<option>Fat Burn</option>
+<option>Strength</option>
+<option>Endurance</option>
+<option>Flexibility</option>
+<option>Core Strength</option>
+</select>
+
+<div class="md:col-span-2 flex justify-center gap-6">
+
+<button type="button" onclick="calculateBMI()" class="fun-btn">
+📊 Calculate BMI
+</button>
+
+<button type="button" onclick="generatePlan()" class="fun-btn">
+🏋 Generate Fitness Plan
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+
+<section class="glass max-w-3xl mx-auto p-6 mt-6 text-center">
+
+<h3>Your BMI</h3>
+<p id="bmiResult"></p>
+
+</section>
+
+
+<section class="glass max-w-5xl mx-auto p-8 mt-10">
+
+<h3 class="text-2xl font-semibold mb-6 text-center">
+📅 Your 7-Day Workout Plan
+</h3>
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<div class="workout-card"><h4>Monday</h4><p id="day1">Pushups + Plank</p></div>
+<div class="workout-card"><h4>Tuesday</h4><p id="day2">Squats + Lunges</p></div>
+<div class="workout-card"><h4>Wednesday</h4><p id="day3">Jump Rope + Burpees</p></div>
+<div class="workout-card"><h4>Thursday</h4><p id="day4">Core Workout</p></div>
+<div class="workout-card"><h4>Friday</h4><p id="day5">HIIT Cardio</p></div>
+<div class="workout-card"><h4>Saturday</h4><p id="day6">Yoga + Stretching</p></div>
+<div class="workout-card"><h4>Sunday</h4><p id="day7">Active Rest Walk</p></div>
+
+</div>
+
+</section>
+
+<section class="glass max-w-3xl mx-auto p-6 mt-10">
+
+<h3 class="mb-4 font-semibold">📊 Weekly Progress</h3>
+
+<div class="grid grid-cols-7 gap-2 text-center">
+
+<div class="progress-day" onclick="completeDay(this)">Mon</div>
+<div class="progress-day" onclick="completeDay(this)">Tue</div>
+<div class="progress-day" onclick="completeDay(this)">Wed</div>
+<div class="progress-day" onclick="completeDay(this)">Thu</div>
+<div class="progress-day" onclick="completeDay(this)">Fri</div>
+<div class="progress-day" onclick="completeDay(this)">Sat</div>
+<div class="progress-day" onclick="completeDay(this)">Sun</div>
+
+</div>
+
+<div class="mt-4">
+
+<div class="w-full bg-gray-700 h-3 rounded-full">
+<div id="progressBar" class="bg-green-400 h-3 rounded-full" style="width:0%"></div>
+</div>
+
+<p class="text-center mt-2" id="progressPercent">0% Completed</p>
+
+</div>
+
+</section>
+
+
+<script>
+
+function scrollToForm(){
+document.getElementById("formSection").scrollIntoView({behavior:"smooth"})
+}
+
+function calculateBMI(){
+
+let w=document.getElementById("weight").value
+let h=document.getElementById("height").value/100
+
+let bmi=(w/(h*h)).toFixed(1)
+
+document.getElementById("bmiResult").innerText="BMI: "+bmi
+
+}
+
+function generatePlan(){
+
+alert("Creating a plan might take some time , please wait .")
+
+}
+
+const tips=[
+"Stay hydrated.",
+"Warm up before workouts.",
+"Sleep 7-8 hours.",
+"Stretch after exercise.",
+"Protein helps recovery.",
+"Consistency beats intensity."
+]
+
+function newTip(){
+
+let tip=tips[Math.floor(Math.random()*tips.length)]
+
+document.getElementById("tipText").innerText=tip
+
+}
+
+let completed=0
+let streak=0
+let calories=0
+
+function completeDay(el){
+
+if(el.classList.contains("completed")) return
+
+el.classList.add("completed")
+
+completed++
+streak++
+calories+=120
+
+document.getElementById("streak").innerText=streak+" days"
+document.getElementById("calories").innerText=calories+" kcal"
+
+let percent=Math.round((completed/7)*100)
+
+document.getElementById("progressBar").style.width=percent+"%"
+document.getElementById("progressPercent").innerText=percent+"% Completed"
+
+}
+
+const emojis=["💪","🏋","🔥","🥗","🏃"]
+
+for(let i=0;i<20;i++){
+
+let e=document.createElement("div")
+e.className="emoji"
+e.innerText=emojis[Math.floor(Math.random()*emojis.length)]
+e.style.left=Math.random()*100+"%"
+e.style.animationDuration=(6+Math.random()*6)+"s"
+document.body.appendChild(e)
+}
+</script>
+</body>
+</html>
+
